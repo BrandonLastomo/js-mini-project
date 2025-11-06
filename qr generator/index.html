@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my QR Code Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Make Your Way Easier</h1>
+      <p>Get your QR code now.</p>
+      <div class="form-container">
+        <form action="" method="GET" id="qrForm">
+          <label for="inputLink">Your Link</label>
+          <input
+            type="text"
+            name="inputLink"
+            id="inputLink"
+            placeholder="https://myweb.com"
+          />
+          <button type="submit" id="generateBtn">Generate</button>
+        </form>
+        <img src="" alt="QR image" id="qrImg" class="isHidden" />
+      </div>
+    </div>
+
+    <script>
+      let inputLink = document.getElementById("inputLink");
+      let qrForm = document.getElementById("qrForm");
+      let qrImg = document.getElementById("qrImg");
+
+      qrForm.addEventListener("submit", () => {
+        event.preventDefault();
+
+        qrImg.src =
+          "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
+          encodeURIComponent(inputLink.value.trim());
+        qrImg.classList.remove("isHidden");
+      });
+    </script>
+  </body>
+</html>

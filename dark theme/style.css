@@ -1,0 +1,48 @@
+:root {
+  --pal60: #fff;
+  --pal30: #021675;
+  --pal10: #50bcff;
+}
+
+.darkTheme {
+  --pal60: #111;
+  --pal30: #50bcff;
+  --pal10: #012675;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background-color: var(--pal60);
+  color: var(--pal30);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+p {
+  margin: 20px 0;
+  font-size: 1.2em;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--pal10);
+  border: solid var(--pal30);
+  border-radius: 5px;
+  color: var(--pal60);
+  cursor: pointer;
+  transition: linear 0.5s;
+}
+
+button:hover {
+  background-color: var(--pal30);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
